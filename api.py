@@ -8,11 +8,13 @@ from groq import Groq
 
 app = FastAPI()
 
+# Load SentenceTransformer model
 try:
     model = SentenceTransformer('all-MiniLM-L6-v2')
 except Exception as e:
     print("Error loading SentenceTransformer model:", e)
 
+# Load FAISS index and documents
 try:
     rag_path = os.path.join(os.path.dirname(__file__), "RAG")
     index = faiss.read_index(os.path.join(rag_path, "knowledge.index"))
@@ -21,7 +23,8 @@ try:
 except Exception as e:
     print("Error loading FAISS index or docs:", e)
 
-api_key = "***REMOVED***7uooWoGaG3VmQZXyfFreWGdyb3FYLAY2f2KJFu2IZeIV2E59uWMo"
+# Read API key from environment variables
+api_key = os.getenv("GROQ_API_KEY")
 
 client = Groq(api_key=api_key) if api_key else None
 
@@ -31,17 +34,19 @@ class QueryRequest(BaseModel):
 @app.post("/rag_query")
 def rag_query(request: QueryRequest):
     if client is None:
-        raise HTTPException(status_code=500, detail="Groq client not configured properly")
+        raise HTTPException(status_code=500, detail="Groq client not configured properly. Missing GROQ_API_KEY.")
 
     user_query = request.query
     print("Received query:", user_query)
 
+    # Encode query
     try:
         query_emb = model.encode([user_query])
     except Exception as e:
         print("Error encoding query:", e)
         raise HTTPException(status_code=500, detail="Error encoding query")
 
+    # Search in FAISS index
     try:
         D, I = index.search(query_emb, k=2)
         retrieved_docs = [docs[i] for i in I[0]]
@@ -49,6 +54,7 @@ def rag_query(request: QueryRequest):
         print("Error searching FAISS index:", e)
         raise HTTPException(status_code=500, detail="Error retrieving documents")
 
+    # Build prompt
     prompt = f"""
     Use the following context to answer the question.
     Context:
@@ -59,6 +65,7 @@ def rag_query(request: QueryRequest):
 
     print("Prompt for Groq:\n", prompt)
 
+    # Query Groq API
     try:
         chat_completion = client.chat.completions.create(
             messages=[{"role": "user", "content": prompt}],
