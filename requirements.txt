@@ -1,0 +1,6 @@
+fastapi
+pydantic
+sentence_transformers
+groq
+faiss-cpu
+uvicorn

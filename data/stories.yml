@@ -1,0 +1,12 @@
+version: "3.1"
+
+stories:
+- story: customer support via RAG
+  steps:
+    - intent: ask_question
+    - action: action_rag_lookup
+
+- story: out of scope handling
+  steps:
+    - intent: out_of_scope
+    - action: utter_out_of_scope

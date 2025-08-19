@@ -1,0 +1,55 @@
+version: "3.1"
+nlu:
+- intent: greet
+  examples: |
+    - hello
+    - hi
+    - hey
+    - good morning
+    - good evening
+    - hey there
+    - hi there
+    - howdy
+    - greetings
+    - what's up
+    - how's it going
+    - good afternoon
+    
+- intent: goodbye
+  examples: |
+    - bye
+    - goodbye
+    - see you later
+    - take care
+    - catch you later
+    - talk to you soon
+    - farewell
+    - have a nice day
+    - see ya
+    - bye bye
+
+- intent: ask_question
+  examples: |
+    - What is your refund policy?
+    - How can I reset my password?
+    - Tell me about your services
+    - Do you offer free trials?
+    - Can I change my subscription plan?
+    - How do I contact support?
+    - Where can I find the user manual?
+    - What payment methods do you accept?
+    - How long does shipping take?
+    - Can I cancel my order?
+
+- intent: out_of_scope
+  examples: |
+    - Tell me a joke
+    - What's the weather like?
+    - Who is the president of the USA?
+    - Sing me a song
+    - Can you dance?
+    - What time is it?
+    - How old are you?
+    - Tell me a story
+    - Play some music
+    - What's 2+2?

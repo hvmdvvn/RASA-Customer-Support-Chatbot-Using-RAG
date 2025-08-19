@@ -1,0 +1,27 @@
+Return Policy: Customers can return products within 30 days of purchase if the item is unused and in its original packaging. To start a return, contact support at support@example.com.
+
+Refund Policy: Refunds are processed within 7 business days after we receive your returned item. Refunds are issued to the original payment method.
+
+Shipping Policy: We offer worldwide shipping. Orders are processed within 2 business days. Delivery time is 5–7 business days for domestic orders and 10–15 business days for international orders.
+
+Warranty Information: All electronic products come with a 1-year warranty covering manufacturing defects. The warranty does not cover accidental damage or misuse.
+
+Contact Support: Our customer service team is available Monday to Friday, 9:00 AM to 6:00 PM (GMT+5). You can reach us via email at support@example.com or phone at +92-300-0000000.
+
+Product Returns Process: Step 1 – Contact support for a return authorization. Step 2 – Pack the product securely. Step 3 – Ship it to our returns address.
+
+Track My Order: You can track your order using the tracking number sent via email after shipping. Visit example.com/track to enter your tracking number.
+
+Payment Methods: We accept Visa, MasterCard, PayPal, and bank transfers. For large corporate orders, we also accept purchase orders.
+
+Privacy Policy: We do not share your personal data with third parties, except where required by law. Your payment details are processed through secure payment gateways.
+
+Technical Support: For technical troubleshooting, visit example.com/help or contact our technical team at techsupport@example.com.
+
+Exchange Policy: Exchanges are allowed within 14 days for products of equal or lesser value. Any price difference will be refunded.
+
+Delayed Orders: If your order has not arrived within the expected time, contact us so we can investigate with the shipping provider.
+
+Cancel My Order: Orders can be canceled within 24 hours of purchase. After shipping, cancellation is not possible.
+
+Product Availability: Some items are limited edition and may sell out quickly. Restock alerts can be subscribed to on the product page.

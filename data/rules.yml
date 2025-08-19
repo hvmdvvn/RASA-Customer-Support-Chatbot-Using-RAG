@@ -1,0 +1,21 @@
+version: "3.1"
+rules:
+- rule: Respond to greetings
+  steps:
+    - intent: greet
+    - action: utter_greet
+
+- rule: Respond to goodbyes
+  steps:
+    - intent: goodbye
+    - action: utter_goodbye
+
+- rule: Use RAG for in-scope questions
+  steps:
+    - intent: ask_question
+    - action: action_rag_lookup
+
+- rule: Handle out-of-scope queries
+  steps:
+    - intent: out_of_scope
+    - action: utter_out_of_scope
